@@ -2,143 +2,107 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Сарак</title>
   <link rel="manifest" href="./manifest.webmanifest.json" />
   <meta name="theme-color" content="#0f1115" />
   <style>
     :root {
-      --bg: #0f1115;
-      --panel: #171a21;
-      --panel-2: #1d212a;
-      --border: #2a2f3a;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --orange: #ff7a00;
-      --green: #22c55e;
-      --green-bg: #12281c;
-      --red-bg: #3a181c;
-      --yellow-bg: #352b12;
+      --bg:#0f1115; --panel:#171a21; --panel-2:#1d212a; --border:#2a2f3a;
+      --text:#e5e7eb; --muted:#9ca3af; --orange:#ff7a00; --green:#22c55e;
+      --green-bg:#12281c; --red-bg:#3a181c; --yellow-bg:#352b12;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);-webkit-tap-highlight-color:transparent}
+    header{padding:14px 20px;border-bottom:1px solid var(--border);background:var(--panel);position:sticky;top:0;z-index:10}
+    header h1{margin:0;font-size:20px;font-weight:700}
+    header .sub{font-size:12px;color:var(--muted);margin-top:3px}
+    .tabs{display:flex;gap:8px;padding:12px 20px;flex-wrap:wrap;border-bottom:1px solid var(--border)}
+    .tab-btn{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+    .tab-btn.active{background:var(--orange);color:#111;border-color:var(--orange);font-weight:600}
+    main{padding:16px 20px 60px;max-width:1100px;margin:0 auto}
+    .section{display:none}.section.active{display:block}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .chip{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px}
+    .chip.active{background:var(--orange);color:#111;border-color:var(--orange);font-weight:600}
+    input,select{width:100%;background:var(--panel-2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+    input::placeholder{color:#6b7280}
+    label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+    .search{margin-bottom:14px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+    .card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+    .badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .badge{font-size:11px;padding:3px 9px;border-radius:999px;font-weight:600}
+    .badge-system{background:#1e3a5f;color:#93c5fd}
+    .badge-crit{background:var(--red-bg);color:#fca5a5}
+    .badge-warn{background:var(--yellow-bg);color:#fde68a}
+    .badge-info{background:#1e3a5f;color:#93c5fd}
+    .badge-period{background:#2a2138;color:#d8b4fe}
+    .badge-small{background:#1f3a2a;color:#86efac}
+    .code{font-size:12px;color:var(--muted)}
+    h3{margin:4px 0 6px;font-size:17px}
+    .cause{font-size:13px;color:var(--muted);margin:4px 0 10px}
+    .steps-box{background:var(--green-bg);border-left:3px solid var(--green);border-radius:8px;padding:10px 12px;margin-top:8px}
+    .steps-box strong{font-size:13px;color:#86efac}
+    .steps-box ol{margin:6px 0 0 18px;padding:0;font-size:13px}
+    .steps-box li{margin-bottom:4px}
+    .example-box{margin-top:8px;font-size:13px;color:#cbd5e1;background:#141821;border:1px dashed var(--border);border-radius:8px;padding:8px 10px}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+    .btn{background:var(--orange);color:#111;border:none;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:14px}
+    .btn-secondary{background:var(--panel-2);color:var(--text);border:1px solid var(--border)}
+    .btn-danger{background:var(--red-bg);color:#fca5a5;border:1px solid #7f1d1d}
+    .mode-params{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 12px;font-size:12px;color:#cbd5e1;margin-top:8px}
+    .checklist-item{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px solid #222630;font-size:13px}
+    .checklist-item:last-child{border-bottom:none}
+    .checklist-item input[type="checkbox"]{width:16px;height:16px;margin-top:2px}
+    .comment-list{margin:8px 0;font-size:12px;color:var(--muted)}
+    .comment-item{background:#141821;border:1px solid var(--border);border-radius:8px;padding:6px 8px;margin-bottom:6px}
+    .comment-item .date{font-size:10px;color:#6b7280}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .hidden{display:none!important}
+    details.quality-guide{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:12px}
+    details.quality-guide summary{cursor:pointer;font-weight:700;font-size:14px;color:#86efac}
+    details.quality-guide .q-item{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:13px}
+    details.quality-guide input[type="checkbox"]{width:16px;height:16px;margin-top:2px}
+    @media (max-width: 700px) {
+      header{padding:10px 14px}
+      header h1{font-size:18px}
+      header .sub{font-size:11px;line-height:1.3}
+      .tabs{padding:8px 12px;gap:6px;overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+      .tab-btn{padding:9px 14px;font-size:13px;white-space:nowrap;flex:0 0 auto}
+      main{padding:12px 12px 80px}
+      .form-grid{grid-template-columns:1fr;gap:8px}
+      input,select{font-size:16px;padding:12px}
+      label{font-size:12px}
+      .card{padding:12px;border-radius:12px}
+      .card-head{flex-direction:column;align-items:flex-start;gap:8px}
+      .badges{gap:4px}
+      .badge{font-size:10px;padding:3px 8px}
+      h3{font-size:16px}
+      .btn{min-height:44px;padding:12px 16px;font-size:15px}
+      .btn-secondary,.btn-danger{min-height:40px}
+      .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+      .chip{white-space:nowrap;flex:0 0 auto;font-size:12px;padding:8px 12px}
+      .mode-params{grid-template-columns:1fr;gap:4px}
+      .row{gap:6px}
+      .steps-box{padding:10px}
+      .steps-box ol{margin-left:16px;font-size:13px}
+      .example-box{font-size:12px}
+      .checklist-item{flex-direction:column;align-items:stretch;gap:6px}
+      .checklist-item input[type="checkbox"]{width:22px;height:22px}
+      .comment-item{font-size:12px}
+      .search{margin-bottom:10px}
+      .card .row input{flex:1 1 140px;min-width:0}
+      .code{font-size:11px}
+      details.quality-guide{padding:10px 12px}
     }
-    header {
-      padding: 14px 20px;
-      border-bottom: 1px solid var(--border);
-      background: var(--panel);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-    header h1 { margin: 0; font-size: 20px; font-weight: 700; }
-    header .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .tabs {
-      display: flex; gap: 8px; padding: 12px 20px; flex-wrap: wrap;
-      border-bottom: 1px solid var(--border);
-    }
-    .tab-btn {
-      background: var(--panel); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: 14px;
-    }
-    .tab-btn.active {
-      background: var(--orange); color: #111; border-color: var(--orange); font-weight: 600;
-    }
-    main { padding: 16px 20px 60px; max-width: 1100px; margin: 0 auto; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-    .chip {
-      background: var(--panel); color: var(--text); border: 1px solid var(--border);
-      padding: 7px 14px; border-radius: 999px; cursor: pointer; font-size: 13px;
-    }
-    .chip.active {
-      background: var(--orange); color: #111; border-color: var(--orange); font-weight: 600;
-    }
-    input, select {
-      width: 100%; background: var(--panel-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; font-size: 14px; outline: none;
-    }
-    input::placeholder { color: #6b7280; }
-    label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 4px; }
-    .search { margin-bottom: 14px; }
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px; margin-bottom: 12px;
-    }
-    .card-head {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; flex-wrap: wrap; margin-bottom: 8px;
-    }
-    .badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .badge {
-      font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 600;
-    }
-    .badge-system { background: #1e3a5f; color: #93c5fd; }
-    .badge-crit { background: var(--red-bg); color: #fca5a5; }
-    .badge-warn { background: var(--yellow-bg); color: #fde68a; }
-    .badge-info { background: #1e3a5f; color: #93c5fd; }
-    .badge-period { background: #2a2138; color: #d8b4fe; }
-    .code { font-size: 12px; color: var(--muted); }
-    h3 { margin: 4px 0 6px; font-size: 17px; }
-    .cause { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
-    .steps-box {
-      background: var(--green-bg); border-left: 3px solid var(--green);
-      border-radius: 8px; padding: 10px 12px; margin-top: 8px;
-    }
-    .steps-box strong { font-size: 13px; color: #86efac; }
-    .steps-box ol { margin: 6px 0 0 18px; padding: 0; font-size: 13px; }
-    .steps-box li { margin-bottom: 4px; }
-    .example-box {
-      margin-top: 8px; font-size: 13px; color: #cbd5e1;
-      background: #141821; border: 1px dashed var(--border);
-      border-radius: 8px; padding: 8px 10px;
-    }
-    .form-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px; margin-bottom: 12px;
-    }
-    .btn {
-      background: var(--orange); color: #111; border: none;
-      border-radius: 10px; padding: 10px 16px; font-weight: 700;
-      cursor: pointer; font-size: 14px;
-    }
-    .btn-secondary {
-      background: var(--panel-2); color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-danger {
-      background: var(--red-bg); color: #fca5a5; border: 1px solid #7f1d1d;
-    }
-    .mode-params {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 6px 12px; font-size: 12px; color: #cbd5e1; margin-top: 8px;
-    }
-    .checklist-item {
-      display: flex; align-items: flex-start; gap: 8px;
-      padding: 8px 0; border-bottom: 1px solid #222630; font-size: 13px;
-    }
-    .checklist-item:last-child { border-bottom: none; }
-    .checklist-item input[type="checkbox"] { width: 16px; height: 16px; margin-top: 2px; }
-    .comment-list { margin: 8px 0; font-size: 12px; color: var(--muted); }
-    .comment-item {
-      background: #141821; border: 1px solid var(--border);
-      border-radius: 8px; padding: 6px 8px; margin-bottom: 6px;
-    }
-    .comment-item .date { font-size: 10px; color: #6b7280; }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <header>
     <h1>Сарак</h1>
-    <div class="sub">SENFENG SF3015H · Raycus 6 кВт · BM06K · F200 · поле 3050×1530 мм</div>
+    <div class="sub">SENFENG SF3015H · Raycus 6 кВт · RayTools BM06K · F200 · Hanli 6000 BCS100 · CypCutE/FSCUT · поле 3050×1530 мм</div>
   </header>
 
   <div class="tabs">
@@ -148,111 +112,88 @@
   </div>
 
   <main>
-    <!-- РЕЖИМЫ -->
     <section id="tab-modes" class="section active">
       <div class="card">
         <h3 id="formTitle">Добавить режим</h3>
         <div class="form-grid">
-          <div>
-            <label>Материал</label>
+          <div><label>Материал</label>
             <select id="fMaterial">
               <option value="carbon">Чёрная сталь</option>
               <option value="stainless">Нержавейка</option>
               <option value="aluminum">Алюминий</option>
             </select>
           </div>
-          <div>
-            <label>Газ</label>
+          <div><label>Газ</label>
             <select id="fGas">
               <option value="air">Воздух</option>
               <option value="O2">O2</option>
               <option value="N2">N2</option>
             </select>
           </div>
-          <div>
-            <label>Толщина, мм</label>
-            <select id="fThickness"></select>
+          <div><label>Тип резки</label>
+            <select id="fCutType">
+              <option value="normal">Обычная</option>
+              <option value="small">Малая деталь (качество)</option>
+            </select>
           </div>
-          <div>
-            <label>Фокусная линза</label>
-            <input id="fLens" value="F200" readonly />
-          </div>
-          <div>
-            <label>Скорость мин, мм/мин</label>
-            <input id="fSpeedMin" type="number" placeholder="например, 1200" />
-          </div>
-          <div>
-            <label>Скорость макс, мм/мин</label>
-            <input id="fSpeedMax" type="number" placeholder="например, 1800" />
-          </div>
-          <div>
-            <label>Давление газа</label>
-            <input id="fPressure" placeholder="например, 0.8 МПа" />
-          </div>
-          <div>
-            <label>Сопло</label>
-            <input id="fNozzle" placeholder="например, D1.2" />
-          </div>
-          <div>
-            <label>Высота реза, мм</label>
-            <input id="fHeight" type="number" step="0.1" placeholder="например, 1.0" />
-          </div>
+          <div><label>Толщина, мм</label><select id="fThickness"></select></div>
+          <div><label>Фокусная линза</label><input id="fLens" value="F200" readonly /></div>
+          <div><label>Скорость мин, мм/мин</label><input id="fSpeedMin" type="number" placeholder="например, 1200" /></div>
+          <div><label>Скорость макс, мм/мин</label><input id="fSpeedMax" type="number" placeholder="например, 1800" /></div>
+          <div><label>Давление газа</label><input id="fPressure" placeholder="например, 0.8 МПа" /></div>
+          <div><label>Сопло</label><input id="fNozzle" placeholder="например, D1.2" /></div>
+          <div><label>Высота реза, мм</label><input id="fHeight" type="number" step="0.1" placeholder="например, 1.0" /></div>
         </div>
 
         <h4 style="margin:10px 0 6px;font-size:14px;">Расширенные параметры</h4>
         <div class="form-grid">
-          <div>
-            <label>Пиковая мощность, Вт</label>
-            <input id="fPeakPower" type="number" placeholder="до 6000 Вт" />
-          </div>
-          <div>
-            <label>Фактическая мощность, Вт</label>
-            <input id="fActualPower" type="number" placeholder="~5000 Вт" />
-          </div>
-          <div>
-            <label>Работа цикла / скважность, %</label>
-            <input id="fDutyCycle" type="number" step="0.1" placeholder="12–16% (воздух/N2); 0.8–0.9% (O2)" />
-          </div>
-          <div>
-            <label>Частота импульса, Гц</label>
-            <input id="fFrequency" type="number" placeholder="100 Гц (50 Гц – 20 кГц)" />
-          </div>
-          <div>
-            <label>Ширина луча, мм</label>
-            <input id="fBeamWidth" type="number" step="0.1" placeholder="0.5 мм" />
-          </div>
-          <div>
-            <label>focusOffset (смещение), мм</label>
-            <input id="fFocusOffset" type="number" step="0.1" placeholder="0…±2.5 мм" />
-          </div>
-          <div>
-            <label>Задержка включения, мс</label>
-            <input id="fLaserOnDelay" type="number" placeholder="0–500 мс" />
-          </div>
-          <div>
-            <label>Задержка выключения, мс</label>
-            <input id="fLaserOffDelay" type="number" placeholder="0–500 мс" />
-          </div>
+          <div><label>Пиковая мощность, Вт</label><input id="fPeakPower" type="number" placeholder="до 6000 Вт" /></div>
+          <div><label>Фактическая мощность, Вт</label><input id="fActualPower" type="number" placeholder="~5000 Вт" /></div>
+          <div><label>Работа цикла / скважность, %</label><input id="fDutyCycle" type="number" step="0.1" placeholder="12–16% (воздух/N2); 0.8–0.9% (O2)" /></div>
+          <div><label>Частота импульса, Гц</label><input id="fFrequency" type="number" placeholder="100 Гц (50 Гц – 20 кГц)" /></div>
+          <div><label>Ширина луча, мм</label><input id="fBeamWidth" type="number" step="0.1" placeholder="0.5 мм" /></div>
+          <div><label>focusOffset (смещение), мм</label><input id="fFocusOffset" type="number" step="0.1" placeholder="0…±2.5 мм" /></div>
+          <div><label>Задержка включения, мс</label><input id="fLaserOnDelay" type="number" placeholder="0–500 мс" /></div>
+          <div><label>Задержка выключения, мс</label><input id="fLaserOffDelay" type="number" placeholder="0–500 мс" /></div>
         </div>
-
-        <div style="margin-bottom:10px;">
-          <label>Заметка</label>
-          <input id="fNote" placeholder="Комментарий к режиму" />
-        </div>
-
+        <div style="margin-bottom:10px;"><label>Заметка</label><input id="fNote" placeholder="Комментарий к режиму" /></div>
         <div class="row">
           <button class="btn" id="saveModeBtn">Сохранить режим</button>
           <button class="btn btn-secondary hidden" id="cancelEditBtn">Отмена</button>
         </div>
       </div>
 
-      <div class="search">
-        <input id="modeSearch" placeholder="Поиск по режимам..." />
+      <details class="quality-guide">
+        <summary>Памятка: точность малых деталей (качество)</summary>
+        <div id="qualityChecklist"></div>
+      </details>
+
+      <div class="chips" id="modeMatChips">
+        <button class="chip active" data-mat="all">Все материалы</button>
+        <button class="chip" data-mat="carbon">Чёрная сталь</button>
+        <button class="chip" data-mat="stainless">Нержавейка</button>
+        <button class="chip" data-mat="aluminum">Алюминий</button>
       </div>
+      <div class="chips" id="modeGasChips">
+        <button class="chip active" data-gas="all">Все газы</button>
+        <button class="chip" data-gas="air">Воздух</button>
+        <button class="chip" data-gas="O2">O2</button>
+        <button class="chip" data-gas="N2">N2</button>
+      </div>
+      <div class="chips" id="modeTypeChips">
+        <button class="chip active" data-type="all">Все типы</button>
+        <button class="chip" data-type="normal">Обычная</button>
+        <button class="chip" data-type="small">Малая деталь</button>
+      </div>
+
+      <div class="row" style="margin-bottom:12px;">
+        <button class="btn btn-secondary" id="loadBaseBtn">Загрузить базовые режимы</button>
+      </div>
+
+      <div class="search"><input id="modeSearch" placeholder="Поиск по режимам..." /></div>
       <div id="modesList"></div>
     </section>
 
-    <!-- ОШИБКИ -->
     <section id="tab-errors" class="section">
       <div class="chips" id="errorChips">
         <button class="chip active" data-sys="all">Все системы</button>
@@ -261,13 +202,10 @@
         <button class="chip" data-sys="CypCut">CypCut</button>
         <button class="chip" data-sys="RayTools">RayTools</button>
       </div>
-      <div class="search">
-        <input id="errorSearch" placeholder="Поиск по коду или описанию..." />
-      </div>
+      <div class="search"><input id="errorSearch" placeholder="Поиск по коду или описанию..." /></div>
       <div id="errorsList"></div>
     </section>
 
-    <!-- ТО -->
     <section id="tab-maintenance" class="section">
       <div class="chips" id="maintChips">
         <button class="chip active" data-sys="all">Все системы</button>
@@ -277,458 +215,561 @@
         <button class="chip" data-sys="Hanli">Hanli</button>
         <button class="chip" data-sys="CypCut">CypCut</button>
       </div>
-      <div class="search">
-        <input id="maintSearch" placeholder="Поиск по ТО..." />
-      </div>
+      <div class="search"><input id="maintSearch" placeholder="Поиск по ТО..." /></div>
       <div id="maintList"></div>
     </section>
   </main>
 
   <script>
     const THICKNESS = {
-      air: [0.45, 0.5, 0.6, 0.8, 1, 1.2, 1.5, 2, 3, 4, 5, 6, 8],
-      O2: [8, 10, 12, 14, 16, 20, 25],
-      N2: [0.45, 0.5, 0.6, 0.8, 1, 1.2, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 20, 25]
+      air:[0.45,0.5,0.6,0.8,1,1.2,1.5,2,3,4,5,6,8],
+      O2:[8,10,12,14,16,20,25],
+      N2:[0.45,0.5,0.6,0.8,1,1.2,1.5,2,3,4,5,6,8,10,12,14,16,20,25]
     };
-    const GAS_BY_MATERIAL = {
-      carbon: ["air", "O2", "N2"],
-      stainless: ["air", "N2"],
-      aluminum: ["air", "N2"]
-    };
-    const MATERIAL_LABELS = { carbon: "Чёрная сталь", stainless: "Нержавейка", aluminum: "Алюминий" };
-    const GAS_LABELS = { air: "Воздух", O2: "O2", N2: "N2" };
+    const GAS_BY_MATERIAL={carbon:["air","O2","N2"],stainless:["air","N2"],aluminum:["air","N2"]};
+    const MATERIAL_LABELS={carbon:"Чёрная сталь",stainless:"Нержавейка",aluminum:"Алюминий"};
+    const GAS_LABELS={air:"Воздух",O2:"O2",N2:"N2"};
+    const SMALL_MAX_THICKNESS = 3; // граница для типа "малая деталь"
 
-    const errorsDB = [
-      { system:"Raycus", code:"Laser emission is not disabled", severity:"предупреждение", title:"Эмиссия не запрещена при запуске", cause:"При старте резки эмиссия не была снята с запрета (интерлок/кнопка LASER/ключ).", steps:["Нажать кнопку LASER на передней панели источника.","Проверить положение ключа/переключателя эмиссии.","Убедиться, что дверцы/защита закрыты.","Перезапустить цикл резки с ЧПУ (CypCut)."], example:"Нажали LASER на панели Raycus, повернули ключ, перезапустили цикл — резка пошла." },
-      { system:"Raycus", code:"LaserWaterflow Alarm", severity:"критично", title:"Авария по расходу воды", cause:"Расход воды ниже нормы: забит фильтр, воздушная пробка, неисправен датчик потока.", steps:["Остановить резку.","Проверить чиллер Hanli 6000 BCS100: уровень, насос, расход.","Промыть/заменить фильтр.","Удалить воздушную пробку из контура.","Проверить разъёмы и датчик потока."], example:"Слили воздух, промыли фильтр, долили воду — расход восстановился." },
-      { system:"Raycus", code:"Temperature Alarm", severity:"критично", title:"Авария по температуре", cause:"Температура лазера/чиллера выше нормы: датчик, контур охлаждения, забит радиатор.", steps:["Остановить резку, дать остыть.","Проверить питание +5 В на PIN17 DB25.","Проверить подключение чиллера и контур.","Очистить конденсатор/радиатор.","Перезапустить чиллер."], example:"Продули радиатор, промыли конденсатор, проверили +5 В — авария ушла." },
-      { system:"Raycus", code:"Power failure / Module alarm", severity:"критично", title:"Сбой питания / авария модуля", cause:"Провал питания, защита модуля, плохой контакт силовых цепей.", steps:["Отключить эмиссию и остановить резку.","Проверить силовые разъёмы и автоматы.","Проверить напряжение сети/стабилизатор.","Остыть 5–10 мин, перезапустить.","При повторении — сервис Raycus."], example:"Проверили автоматы и стабилизатор, перезапустили источник — ошибка ушла." },
-      { system:"Raycus", code:"High reflection alarm", severity:"предупреждение", title:"Высокий обратный луч", cause:"Сильно отражающий материал, загрязнённая оптика, неверный фокус/газ.", steps:["Остановить резку, проверить стекло/линзу.","Проверить материал/газ/толщину.","Проверить фокус (F200, focusOffset) и высоту сопла.","Снизить мощность/изменить режим.","Перезапустить резку."], example:"Протёрли стекло, скорректировали фокус +1 мм, снизили мощность — резка пошла." },
-      { system:"Hanli", code:"Flow alarm / Water flow error", severity:"критично", title:"Авария расхода воды чиллера", cause:"Насос не создаёт поток: воздух, забитый фильтр, закрытый кран, датчик.", steps:["Остановить резку.","Проверить краны и контур.","Промыть фильтр, удалить пробку.","Проверить насос и датчик потока.","Перезапустить чиллер."], example:"Прокачали контур, открыли кран — поток восстановился." },
-      { system:"Hanli", code:"Over temperature", severity:"критично", title:"Перегрев воды чиллера", cause:"Забит радиатор/конденсатор, вентилятор, высокая температура помещения.", steps:["Остановить резку, не выключая чиллер.","Очистить вентилятор и радиатор.","Проверить уставку температуры.","Проверить приток воздуха.","После остывания перезапустить."], example:"Почистили радиатор, включили обдув — температура вернулась к норме." },
-      { system:"Hanli", code:"Low water level", severity:"предупреждение", title:"Низкий уровень воды", cause:"Утечка, испарение или недостаточный объём воды.", steps:["Проверить уровень по метке.","Долить дистиллированную воду.","Осмотреть контур на утечки.","Перезапустить чиллер."], example:"Долили дистиллированную воду, проверили соединения — предупреждение снялось." },
-      { system:"Hanli", code:"Phase loss / Phase sequence fault", severity:"критично", title:"Обрыв/неправильная фазировка", cause:"Нет одной из фаз, перепутана последовательность, плохой контакт.", steps:["Отключить питание чиллера.","Проверить автоматы и клеммы.","Проверить фазы и чередование.","Включить и проверить запуск."], example:"Перепутаны A/C — поменяли два провода на клеммах, ошибка ушла." },
-      { system:"Hanli", code:"Compressor overload / High pressure", severity:"критично", title:"Перегрузка компрессора / высокое давление", cause:"Засорён конденсатор, вентилятор, перегрузка по току, реле давления.", steps:["Остановить чиллер.","Очистить конденсатор/радиатор.","Проверить вентилятор и реле давления.","Проверить ток компрессора.","Перезапустить; при повторении — сервис."], example:"Очистили конденсатор от пыли, проверили вентилятор — работал стабильно." },
-      { system:"RayTools", code:"Protective window / Lens temperature alarm", severity:"предупреждение", title:"Загрязнение/перегрев защитного стекла или линзы", cause:"Защитное стекло загрязнено/перегрето, загрязнена линза F200, нарушена продувка.", steps:["Остановить резку.","Осмотреть и заменить/протереть защитное стекло.","Проверить линзу F200.","Проверить продувку/газ в головку.","Установить стекло, центровка, тестовый рез."], example:"Заменили защитное стекло, продули головку — температура в норме." },
-      { system:"RayTools", code:"Gas pressure low / Assist gas alarm", severity:"предупреждение", title:"Низкое давление технологического газа", cause:"Недостаточное давление в линии, закрыт кран, утечка, неверно задано давление.", steps:["Проверить баллон/компрессор и редуктор.","Проверить краны и утечки.","Проверить давление в CypCut.","Проверить сопло и канал газа.","Повторить резку."], example:"Был прикрыт кран на редукторе — открыли, выставили 0.8 МПа, резка восстановилась." },
-      { system:"RayTools", code:"Focus limit / Auto-focus error", severity:"критично", title:"Ошибка автофокуса / выход за предел", cause:"Привод фокуса упёрся в предел, заклинил, потерял калибровку.", steps:["Остановить резку.","Проверить ход механизма фокуса.","Выполнить калибровку/сброс фокуса BM06K.","Проверить focusOffset (≈0…±2.5 мм).","Повторить тест фокусировки."], example:"Выполнили калибровку автофокуса и вернули offset к 0 — ошибка снялась." },
-      { system:"RayTools", code:"Sensor error / Capacitive sensor fault", severity:"критично", title:"Неисправность датчика высоты", cause:"Загрязнение/повреждение сопла или датчика, обрыв кабеля, неверная калибровка.", steps:["Остановить резку.","Очистить сопло и датчик.","Проверить кабель и разъём.","Калибровка высоты/капсулы в CypCut.","Проверить показания на тестовом листе."], example:"Очистили сопло от шлака, проверили разъём — показания стабилизировались." },
-      { system:"CypCut", code:"Servo alarm / Axis drive fault", severity:"критично", title:"Авария сервопривода оси X/Y", cause:"Перегрузка оси, препятствие, сбой драйвера, обрыв энкодера, ошибка питания.", steps:["Нажать аварийный стоп.","Проверить механику оси.","Проверить разъёмы драйвера и энкодера.","Перезапустить ЧПУ и драйвер.","Возврат в ноль и тестовое перемещение."], example:"Освободили зону, перезапустили драйвер, вернули в ноль — ошибка ушла." },
-      { system:"CypCut", code:"Hard limit triggered", severity:"критично", title:"Сработал аварийный концевой датчик", cause:"Ось вышла за предел, неверная калибровка, неисправен концевик.", steps:["Остановить станок.","Вручную вывести ось из зоны концевика.","Проверить концевой датчик и разъём.","Возврат в ноль/калибровка.","Проверить рабочие пределы в CypCut."], example:"Вывели вручную, сбросили ошибку, вернули в ноль — работа продолжилась." },
-      { system:"CypCut", code:"Follow error / Height control error", severity:"предупреждение", title:"Ошибка слежения за высотой", cause:"Нестабильные показания датчика, загрязнение сопла, неверная калибровка, неровный лист.", steps:["Остановить резку.","Очистить сопло и датчик.","Проверить калибровку высоты.","Проверить ровность листа.","Повторить подвод и тестовый рез."], example:"Зачистили лист и сопло, перекалибровали — слежение стало стабильным." },
-      { system:"CypCut", code:"Emergency stop", severity:"критично", title:"Нажат аварийный стоп", cause:"Кнопка аварийного останова нажата или цепь безопасности разомкнута.", steps:["Понять причину нажатия.","Отпустить кнопку аварийного стопа.","Сбросить ошибку в CypCut и перезапустить систему.","Возврат в ноль и проверка осей.","Продолжить работу."], example:"Устранили причину, сбросили кнопку, перезапустили ЧПУ — станок вернулся в работу." },
-      { system:"CypCut", code:"Communication error / EtherCAT fault", severity:"критично", title:"Потеря связи с контроллером/источником", cause:"Обрыв кабеля Ethernet/EtherCAT, плохой контакт, сбой питания контроллера, помехи.", steps:["Остановить станок.","Проверить кабели связи ЧПУ ↔ источник ↔ драйверы.","Проверить разъёмы и индикацию.","Перезапустить ЧПУ и источник.","Проверить связь тестовым запуском."], example:"Переподключили Ethernet-разъём, перезапустили ЧПУ — связь восстановилась." }
-    ];
+    const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 
-    const maintenanceDB = [
-      { system:"Raycus", model:"Raycus 6 кВт", periodicity:"Ежедневно", title:"Контроль охлаждения и эмиссии", instructions:["Проверить температуру и расход воды на чиллере Hanli 6000 BCS100.","Убедиться, что ключ эмиссии и кнопка LASER в рабочем положении.","Осмотреть силовые кабели и разъёмы источника."], checklist:[{id:"rc-d-1",text:"Температура воды в норме"},{id:"rc-d-2",text:"Расход воды в норме, нет аварий"},{id:"rc-d-3",text:"Ключ/кнопка эмиссии исправны"},{id:"rc-d-4",text:"Кабели и разъёмы без повреждений"}] },
-      { system:"Raycus", model:"Raycus 6 кВт", periodicity:"Ежемесячно", title:"Очистка пылевых фильтров и осмотр контура", instructions:["Обесточить источник.","Снять и продуть пылевые фильтры шкафа.","Проверить контур охлаждения на подтёки.","Проверить заземление корпуса."], checklist:[{id:"rc-m-1",text:"Пылевые фильтры очищены"},{id:"rc-m-2",text:"Подтёков/утечек нет"},{id:"rc-m-3",text:"Заземление проверено"}] },
-      { system:"Raycus", model:"Raycus 6 кВт", periodicity:"По наработке", intervalHours:1000, title:"Замена воды / ревизия охлаждения (1000 ч)", instructions:["Слить старую воду из контура чиллера.","Промыть контур дистиллированной водой.","Залить свежую дистиллированную воду.","Проверить насос и датчики потока."], checklist:[{id:"rc-1000-1",text:"Вода слита и контур промыт"},{id:"rc-1000-2",text:"Залита свежая вода"},{id:"rc-1000-3",text:"Насос и датчики проверены"}] },
-      { system:"RayTools", model:"BM06K", periodicity:"Ежедневно", title:"Осмотр защитного стекла и сопла", instructions:["Проверить защитное стекло на загрязнение/повреждения.","Осмотреть сопло: отсутствие шлака и деформаций.","Проверить давление технологического газа.","Убедиться в стабильности датчика высоты."], checklist:[{id:"rt-d-1",text:"Защитное стекло чистое/целое"},{id:"rt-d-2",text:"Сопло чистое, без деформаций"},{id:"rt-d-3",text:"Давление газа в норме"},{id:"rt-d-4",text:"Датчик высоты работает стабильно"}] },
-      { system:"RayTools", model:"BM06K", periodicity:"Еженедельно", title:"Проверка линзы F200 и продувки", instructions:["Аккуратно извлечь и осмотреть линзу F200.","Продуть канал подачи газа и полость головки.","Проверить автофокус: ход и калибровка.","Проверить герметичность соединений."], checklist:[{id:"rt-w-1",text:"Линза F200 осмотрена, чистая"},{id:"rt-w-2",text:"Канал продувки чистый"},{id:"rt-w-3",text:"Автофокус калиброван"},{id:"rt-w-4",text:"Соединения герметичны"}] },
-      { system:"Hanli", model:"6000 BCS100", periodicity:"Ежедневно", title:"Контроль уровня и температуры воды", instructions:["Проверить уровень воды по метке.","Проверить уставку и фактическую температуру.","Убедиться в отсутствии аварий по потоку/температуре."], checklist:[{id:"hl-d-1",text:"Уровень воды в норме"},{id:"hl-d-2",text:"Температура соответствует уставке"},{id:"hl-d-3",text:"Аварий нет"}] },
-      { system:"Hanli", model:"6000 BCS100", periodicity:"Ежемесячно", title:"Очистка фильтра и радиатора", instructions:["Остановить чиллер.","Промыть сетчатый фильтр на входе.","Очистить конденсатор/радиатор от пыли.","Проверить работу вентилятора."], checklist:[{id:"hl-m-1",text:"Сетчатый фильтр промыт"},{id:"hl-m-2",text:"Радиатор/конденсатор очищен"},{id:"hl-m-3",text:"Вентилятор исправен"}] },
-      { system:"Hanli", model:"6000 BCS100", periodicity:"По наработке", intervalHours:2000, title:"Ревизия контура и замена теплоносителя (2000 ч)", instructions:["Слить теплоноситель.","Промыть контур.","Залить свежий теплоноситель.","Проверить насос, датчики, отсутствие пробок."], checklist:[{id:"hl-2000-1",text:"Теплоноситель заменён"},{id:"hl-2000-2",text:"Насос и датчики проверены"},{id:"hl-2000-3",text:"Воздушных пробок нет"}] },
-      { system:"SF3015H", model:"SENFENG SF3015H", periodicity:"Ежедневно", title:"Уборка рабочей зоны и осмотр механики", instructions:["Очистить стол и ламели от шлака.","Осмотреть направляющие и рейки.","Проверить работу вытяжки/дымоудаления."], checklist:[{id:"sf-d-1",text:"Стол и ламели очищены"},{id:"sf-d-2",text:"Направляющие/рейки чистые"},{id:"sf-d-3",text:"Вытяжка работает"}] },
-      { system:"SF3015H", model:"SENFENG SF3015H", periodicity:"Еженедельно", title:"Смазка и проверка газовых линий", instructions:["Проверить уровень смазки в системе автосмазки.","Проверить подачу смазки на направляющие и рейку.","Осмотреть газовые шланги и фитинги на утечки.","Проверить работу концевых датчиков осей."], checklist:[{id:"sf-w-1",text:"Автосмазка работает"},{id:"sf-w-2",text:"Газовые линии герметичны"},{id:"sf-w-3",text:"Концевики исправны"}] },
-      { system:"CypCut", model:"CypCutE / FSCUT", periodicity:"Еженедельно", title:"Резервная копия и проверка датчиков", instructions:["Сделать резервную копию таблиц реза.","Проверить концевые датчики и сервоприводы.","Очистить фильтры шкафа ЧПУ и вентиляторы.","Проверить заземление шкафа."], checklist:[{id:"cc-w-1",text:"Резервная копия сделана"},{id:"cc-w-2",text:"Датчики/сервоприводы проверены"},{id:"cc-w-3",text:"Фильтры шкафа очищены"},{id:"cc-w-4",text:"Заземление в норме"}] }
-    ];
+    function makePreset(material, gas, thickness, id, cutType) {
+      let power, speedMin, speedMax, pressure, nozzle, height, focusOffset, dutyCycle;
+      const matK = material === "carbon" ? 1 : material === "stainless" ? 1.1 : 1.15;
+      if (gas === "O2") {
+        power = clamp(Math.round(3000 + thickness * 140), 2500, 6000);
+        const s = 8000 / thickness;
+        speedMin = clamp(Math.round(s * 0.8), 200, 12000);
+        speedMax = clamp(Math.round(s * 1.1), 250, 15000);
+        pressure = (0.6 + thickness * 0.01).toFixed(2) + " МПа";
+        nozzle = thickness <= 10 ? "D1.5" : "D2.0";
+        height = clamp(1.0 + thickness * 0.04, 1.0, 2.0).toFixed(1);
+        focusOffset = clamp(1 + thickness * 0.05, 1, 3).toFixed(1);
+        dutyCycle = "0.85";
+      } else if (gas === "N2") {
+        power = clamp(Math.round((1500 + thickness * 240) * matK), 1200, 6000);
+        const s = 6000 / Math.pow(thickness, 0.9);
+        speedMin = clamp(Math.round(s * 0.8), 180, 12000);
+        speedMax = clamp(Math.round(s * 1.15), 220, 15000);
+        pressure = (1.0 + thickness * 0.04).toFixed(2) + " МПа";
+        nozzle = thickness <= 1 ? "D1.0" : thickness <= 3 ? "D1.2" : thickness <= 6 ? "D1.5" : "D2.0";
+        height = clamp(0.8 + thickness * 0.04, 0.8, 1.5).toFixed(1);
+        focusOffset = thickness <= 1 ? "-0.5" : thickness <= 3 ? "0" : "0.5";
+        dutyCycle = "15";
+      } else {
+        power = clamp(Math.round((800 + thickness * 480) * matK), 800, 5500);
+        const s = 8000 / Math.pow(thickness, 0.85);
+        speedMin = clamp(Math.round(s * 0.8), 250, 12000);
+        speedMax = clamp(Math.round(s * 1.15), 300, 15000);
+        pressure = (0.8 + thickness * 0.03).toFixed(2) + " МПа";
+        nozzle = thickness <= 1 ? "D1.0" : thickness <= 3 ? "D1.2" : thickness <= 6 ? "D1.5" : "D2.0";
+        height = clamp(0.8 + thickness * 0.05, 0.8, 1.5).toFixed(1);
+        focusOffset = thickness <= 1 ? "-0.5" : thickness <= 3 ? "0" : "1.0";
+        dutyCycle = "15";
+      }
 
-    const LS_MODES = "sarak_modes_v3";
-    const LS_MAINT = "sarak_maint_v3";
-    const loadJSON = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb; } catch { return fb; } };
-    const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-    const nowStr = () => { const d = new Date(); return d.toLocaleDateString("ru-RU") + " " + d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}); };
-    const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+      let note = "Базовый шаблон — проверьте на станке";
+      let laserOnDelay = "100", laserOffDelay = "100";
 
-    function normalizeMode(m) {
-      const out = { ...m };
-      if (out.material === "MS") out.material = "carbon";
-      if (out.material === "SS") out.material = "stainless";
-      out.lens = "F200";
-      if (!["air","O2","N2"].includes(out.gas)) out.gas = "air";
-      out.thickness = Number(out.thickness) || 1;
+      if (cutType === "small") {
+        // Приоритет качество: снижаем мощность, скорость под качество, фокус ближе к поверхности, задержки меньше
+        power = Math.round(power * 0.78);
+        speedMin = Math.round(speedMin * 0.55);
+        speedMax = Math.round(speedMax * 0.65);
+        focusOffset = thickness <= 1 ? "-0.5" : "0";
+        laserOnDelay = "50";
+        laserOffDelay = "50";
+        if (gas === "O2") dutyCycle = "0.8";
+        else dutyCycle = "12";
+        note = "Шаблон для малых деталей (качество) — проверьте на станке";
+      }
+
+      return {
+        id: "base-" + material + "-" + gas + "-" + thickness + "-" + cutType + "-" + id,
+        material, gas, thickness, lens: "F200",
+        cutType: cutType || "normal",
+        speedMin: String(speedMin), speedMax: String(speedMax),
+        pressure, nozzle, height,
+        peakPower: String(power),
+        actualPower: String(Math.round(power * 0.85)),
+        dutyCycle, frequency: "100", beamWidth: "0.5",
+        focusOffset,
+        laserOnDelay, laserOffDelay,
+        note,
+        createdAt: id, isBase: true
+      };
+    }
+
+    function generateBaseModes() {
+      const out = [];
+      let counter = 0;
+      ["carbon","stainless","aluminum"].forEach(mat => {
+        (GAS_BY_MATERIAL[mat] || []).forEach(gas => {
+          (THICKNESS[gas] || []).forEach(th => {
+            out.push(makePreset(mat, gas, th, ++counter, "normal"));
+            if (th <= SMALL_MAX_THICKNESS) {
+              out.push(makePreset(mat, gas, th, ++counter, "small"));
+            }
+          });
+        });
+      });
       return out;
     }
 
-    let modes = loadJSON(LS_MODES, []).map(normalizeMode);
-    let maintState = loadJSON(LS_MAINT, { checks:{}, comments:{}, history:[] });
+    const errorsDB=[
+      {system:"Raycus",code:"Laser emission is not disabled",severity:"предупреждение",title:"Эмиссия не запрещена при запуске",cause:"При старте резки эмиссия не была снята с запрета (интерлок/кнопка LASER/ключ).",steps:["Нажать кнопку LASER на передней панели источника.","Проверить положение ключа/переключателя эмиссии.","Убедиться, что дверцы/защита закрыты.","Перезапустить цикл резки с ЧПУ (CypCut)."],example:"Нажали LASER на панели Raycus, повернули ключ, перезапустили цикл — резка пошла."},
+      {system:"Raycus",code:"LaserWaterflow Alarm",severity:"критично",title:"Авария по расходу воды",cause:"Расход воды ниже нормы: забит фильтр, воздушная пробка, неисправен датчик потока.",steps:["Остановить резку.","Проверить чиллер Hanli 6000 BCS100: уровень, насос, расход.","Промыть/заменить фильтр.","Удалить воздушную пробку из контура.","Проверить разъёмы и датчик потока."],example:"Слили воздух, промыли фильтр, долили воду — расход восстановился."},
+      {system:"Raycus",code:"Temperature Alarm",severity:"критично",title:"Авария по температуре",cause:"Температура лазера/чиллера выше нормы: датчик, контур охлаждения, забит радиатор.",steps:["Остановить резку, дать остыть.","Проверить питание +5 В на PIN17 DB25.","Проверить подключение чиллера и контур.","Очистить конденсатор/радиатор.","Перезапустить чиллер."],example:"Продули радиатор, промыли конденсатор, проверили +5 В — авария ушла."},
+      {system:"Raycus",code:"Power failure / Module alarm",severity:"критично",title:"Сбой питания / авария модуля",cause:"Провал питания, защита модуля, плохой контакт силовых цепей.",steps:["Отключить эмиссию и остановить резку.","Проверить силовые разъёмы и автоматы.","Проверить напряжение сети/стабилизатор.","Остыть 5–10 мин, перезапустить.","При повторении — сервис Raycus."],example:"Проверили автоматы и стабилизатор, перезапустили источник — ошибка ушла."},
+      {system:"Raycus",code:"High reflection alarm",severity:"предупреждение",title:"Высокий обратный луч",cause:"Сильно отражающий материал, загрязнённая оптика, неверный фокус/газ.",steps:["Остановить резку, проверить стекло/линзу.","Проверить материал/газ/толщину.","Проверить фокус (F200, focusOffset) и высоту сопла.","Снизить мощность/изменить режим.","Перезапустить резку."],example:"Протёрли стекло, скорректировали фокус +1 мм, снизили мощность — резка пошла."},
+      {system:"Hanli",code:"Flow alarm / Water flow error",severity:"критично",title:"Авария расхода воды чиллера",cause:"Насос не создаёт поток: воздух, забитый фильтр, закрытый кран, датчик.",steps:["Остановить резку.","Проверить краны и контур.","Промыть фильтр, удалить пробку.","Проверить насос и датчик потока.","Перезапустить чиллер."],example:"Прокачали контур, открыли кран — поток восстановился."},
+      {system:"Hanli",code:"Over temperature",severity:"критично",title:"Перегрев воды чиллера",cause:"Забит радиатор/конденсатор, вентилятор, высокая температура помещения.",steps:["Остановить резку, не выключая чиллер.","Очистить вентилятор и радиатор.","Проверить уставку температуры.","Проверить приток воздуха.","После остывания перезапустить."],example:"Почистили радиатор, включили обдув — температура вернулась к норме."},
+      {system:"Hanli",code:"Low water level",severity:"предупреждение",title:"Низкий уровень воды",cause:"Утечка, испарение или недостаточный объём воды.",steps:["Проверить уровень по метке.","Долить дистиллированную воду.","Осмотреть контур на утечки.","Перезапустить чиллер."],example:"Долили дистиллированную воду, проверили соединения — предупреждение снялось."},
+      {system:"Hanli",code:"Phase loss / Phase sequence fault",severity:"критично",title:"Обрыв/неправильная фазировка",cause:"Нет одной из фаз, перепутана последовательность, плохой контакт.",steps:["Отключить питание чиллера.","Проверить автоматы и клеммы.","Проверить фазы и чередование.","Включить и проверить запуск."],example:"Перепутаны A/C — поменяли два провода на клеммах, ошибка ушла."},
+      {system:"Hanli",code:"Compressor overload / High pressure",severity:"критично",title:"Перегрузка компрессора / высокое давление",cause:"Засорён конденсатор, вентилятор, перегрузка по току, реле давления.",steps:["Остановить чиллер.","Очистить конденсатор/радиатор.","Проверить вентилятор и реле давления.","Проверить ток компрессора.","Перезапустить; при повторении — сервис."],example:"Очистили конденсатор от пыли, проверили вентилятор — работал стабильно."},
+      {system:"RayTools",code:"Protective window / Lens temperature alarm",severity:"предупреждение",title:"Загрязнение/перегрев защитного стекла или линзы",cause:"Защитное стекло загрязнено/перегрето, загрязнена линза F200, нарушена продувка.",steps:["Остановить резку.","Осмотреть и заменить/протереть защитное стекло.","Проверить линзу F200.","Проверить продувку/газ в головку.","Установить стекло, центровка, тестовый рез."],example:"Заменили защитное стекло, продули головку — температура в норме."},
+      {system:"RayTools",code:"Gas pressure low / Assist gas alarm",severity:"предупреждение",title:"Низкое давление технологического газа",cause:"Недостаточное давление в линии, закрыт кран, утечка, неверно задано давление.",steps:["Проверить баллон/компрессор и редуктор.","Проверить краны и утечки.","Проверить давление в CypCut.","Проверить сопло и канал газа.","Повторить резку."],example:"Был прикрыт кран на редукторе — открыли, выставили 0.8 МПа, резка восстановилась."},
+      {system:"RayTools",code:"Focus limit / Auto-focus error",severity:"критично",title:"Ошибка автофокуса / выход за предел",cause:"Привод фокуса упёрся в предел, заклинил, потерял калибровку.",steps:["Остановить резку.","Проверить ход механизма фокуса.","Выполнить калибровку/сброс фокуса BM06K.","Проверить focusOffset (≈0…±2.5 мм).","Повторить тест фокусировки."],example:"Выполнили калибровку автофокуса и вернули offset к 0 — ошибка снялась."},
+      {system:"RayTools",code:"Sensor error / Capacitive sensor fault",severity:"критично",title:"Неисправность датчика высоты",cause:"Загрязнение/повреждение сопла или датчика, обрыв кабеля, неверная калибровка.",steps:["Остановить резку.","Очистить сопло и датчик.","Проверить кабель и разъём.","Калибровка высоты/капсулы в CypCut.","Проверить показания на тестовом листе."],example:"Очистили сопло от шлака, проверили разъём — показания стабилизировались."},
+      {system:"CypCut",code:"Servo alarm / Axis drive fault",severity:"критично",title:"Авария сервопривода оси X/Y",cause:"Перегрузка оси, препятствие, сбой драйвера, обрыв энкодера, ошибка питания.",steps:["Нажать аварийный стоп.","Проверить механику оси.","Проверить разъёмы драйвера и энкодера.","Перезапустить ЧПУ и драйвер.","Возврат в ноль и тестовое перемещение."],example:"Освободили зону, перезапустили драйвер, вернули в ноль — ошибка ушла."},
+      {system:"CypCut",code:"Hard limit triggered",severity:"критично",title:"Сработал аварийный концевой датчик",cause:"Ось вышла за предел, неверная калибровка, неисправен концевик.",steps:["Остановить станок.","Вручную вывести ось из зоны концевика.","Проверить концевой датчик и разъём.","Возврат в ноль/калибровка.","Проверить рабочие пределы в CypCut."],example:"Вывели вручную, сбросили ошибку, вернули в ноль — работа продолжилась."},
+      {system:"CypCut",code:"Follow error / Height control error",severity:"предупреждение",title:"Ошибка слежения за высотой",cause:"Нестабильные показания датчика, загрязнение сопла, неверная калибровка, неровный лист.",steps:["Остановить резку.","Очистить сопло и датчик.","Проверить калибровку высоты.","Проверить ровность листа.","Повторить подвод и тестовый рез."],example:"Зачистили лист и сопло, перекалибровали — слежение стало стабильным."},
+      {system:"CypCut",code:"Emergency stop",severity:"критично",title:"Нажат аварийный стоп",cause:"Кнопка аварийного останова нажата или цепь безопасности разомкнута.",steps:["Понять причину нажатия.","Отпустить кнопку аварийного стопа.","Сбросить ошибку в CypCut и перезапустить систему.","Возврат в ноль и проверка осей.","Продолжить работу."],example:"Устранили причину, сбросили кнопку, перезапустили ЧПУ — станок вернулся в работу."},
+      {system:"CypCut",code:"Communication error / EtherCAT fault",severity:"критично",title:"Потеря связи с контроллером/источником",cause:"Обрыв кабеля Ethernet/EtherCAT, плохой контакт, сбой питания контроллера, помехи.",steps:["Остановить станок.","Проверить кабели связи ЧПУ ↔ источник ↔ драйверы.","Проверить разъёмы и индикацию.","Перезапустить ЧПУ и источник.","Проверить связь тестовым запуском."],example:"Переподключили Ethernet-разъём, перезапустили ЧПУ — связь восстановилась."}
+    ];
 
-    // Автосброс ежедневных/еженедельных чек-листов
-    function autoResetMaint() {
-      const today = new Date().toLocaleDateString("ru-RU");
-      let changed = false;
-      maintenanceDB.forEach(item => {
-        if (!["Ежедневно","Еженедельно"].includes(item.periodicity)) return;
-        const itemKey = `${item.system}|${item.model}|${item.title}`;
-        const checks = maintState.checks[itemKey];
-        if (!checks) return;
-        const dates = Object.values(checks).map(v => (v.date || "").split(" ")[0]);
-        if (!dates.length) return;
-        if (item.periodicity === "Ежедневно" && dates.some(d => d !== today)) {
-          maintState.history.push({ itemKey, action:"auto-reset-daily", date:nowStr() });
-          delete maintState.checks[itemKey]; changed = true;
+    const maintenanceDB=[
+      {system:"Raycus",model:"Raycus 6 кВт",periodicity:"Ежедневно",title:"Контроль охлаждения и эмиссии",instructions:["Проверить температуру и расход воды на чиллере Hanli 6000 BCS100.","Убедиться, что ключ эмиссии и кнопка LASER в рабочем положении.","Осмотреть силовые кабели и разъёмы источника."],checklist:[{id:"rc-d-1",text:"Температура воды в норме"},{id:"rc-d-2",text:"Расход воды в норме, нет аварий"},{id:"rc-d-3",text:"Ключ/кнопка эмиссии исправны"},{id:"rc-d-4",text:"Кабели и разъёмы без повреждений"}]},
+      {system:"Raycus",model:"Raycus 6 кВт",periodicity:"Ежемесячно",title:"Очистка пылевых фильтров и осмотр контура",instructions:["Обесточить источник.","Снять и продуть пылевые фильтры шкафа.","Проверить контур охлаждения на подтёки.","Проверить заземление корпуса."],checklist:[{id:"rc-m-1",text:"Пылевые фильтры очищены"},{id:"rc-m-2",text:"Подтёков/утечек нет"},{id:"rc-m-3",text:"Заземление проверено"}]},
+      {system:"Raycus",model:"Raycus 6 кВт",periodicity:"По наработке",intervalHours:1000,title:"Замена воды / ревизия охлаждения (1000 ч)",instructions:["Слить старую воду из контура чиллера.","Промыть контур дистиллированной водой.","Залить свежую дистиллированную воду.","Проверить насос и датчики потока."],checklist:[{id:"rc-1000-1",text:"Вода слита и контур промыт"},{id:"rc-1000-2",text:"Залита свежая вода"},{id:"rc-1000-3",text:"Насос и датчики проверены"}]},
+      {system:"RayTools",model:"BM06K",periodicity:"Ежедневно",title:"Осмотр защитного стекла и сопла",instructions:["Проверить защитное стекло на загрязнение/повреждения.","Осмотреть сопло: отсутствие шлака и деформаций.","Проверить давление технологического газа.","Убедиться в стабильности датчика высоты."],checklist:[{id:"rt-d-1",text:"Защитное стекло чистое/целое"},{id:"rt-d-2",text:"Сопло чистое, без деформаций"},{id:"rt-d-3",text:"Давление газа в норме"},{id:"rt-d-4",text:"Датчик высоты работает стабильно"}]},
+      {system:"RayTools",model:"BM06K",periodicity:"Еженедельно",title:"Проверка линзы F200 и продувки",instructions:["Аккуратно извлечь и осмотреть линзу F200.","Продуть канал подачи газа и полость головки.","Проверить автофокус: ход и калибровка.","Проверить герметичность соединений."],checklist:[{id:"rt-w-1",text:"Линза F200 осмотрена, чистая"},{id:"rt-w-2",text:"Канал продувки чистый"},{id:"rt-w-3",text:"Автофокус калиброван"},{id:"rt-w-4",text:"Соединения герметичны"}]},
+      {system:"Hanli",model:"6000 BCS100",periodicity:"Ежедневно",title:"Контроль уровня и температуры воды",instructions:["Проверить уровень воды по метке.","Проверить уставку и фактическую температуру.","Убедиться в отсутствии аварий по потоку/температуре."],checklist:[{id:"hl-d-1",text:"Уровень воды в норме"},{id:"hl-d-2",text:"Температура соответствует уставке"},{id:"hl-d-3",text:"Аварий нет"}]},
+      {system:"Hanli",model:"6000 BCS100",periodicity:"Ежемесячно",title:"Очистка фильтра и радиатора",instructions:["Остановить чиллер.","Промыть сетчатый фильтр на входе.","Очистить конденсатор/радиатор от пыли.","Проверить работу вентилятора."],checklist:[{id:"hl-m-1",text:"Сетчатый фильтр промыт"},{id:"hl-m-2",text:"Радиатор/конденсатор очищен"},{id:"hl-m-3",text:"Вентилятор исправен"}]},
+      {system:"Hanli",model:"6000 BCS100",periodicity:"По наработке",intervalHours:2000,title:"Ревизия контура и замена теплоносителя (2000 ч)",instructions:["Слить теплоноситель.","Промыть контур.","Залить свежий теплоноситель.","Проверить насос, датчики, отсутствие пробок."],checklist:[{id:"hl-2000-1",text:"Теплоноситель заменён"},{id:"hl-2000-2",text:"Насос и датчики проверены"},{id:"hl-2000-3",text:"Воздушных пробок нет"}]},
+      {system:"SF3015H",model:"SENFENG SF3015H",periodicity:"Ежедневно",title:"Уборка рабочей зоны и осмотр механики",instructions:["Очистить стол и ламели от шлака.","Осмотреть направляющие и рейки.","Проверить работу вытяжки/дымоудаления."],checklist:[{id:"sf-d-1",text:"Стол и ламели очищены"},{id:"sf-d-2",text:"Направляющие/рейки чистые"},{id:"sf-d-3",text:"Вытяжка работает"}]},
+      {system:"SF3015H",model:"SENFENG SF3015H",periodicity:"Еженедельно",title:"Смазка и проверка газовых линий",instructions:["Проверить уровень смазки в системе автосмазки.","Проверить подачу смазки на направляющие и рейку.","Осмотреть газовые шланги и фитинги на утечки.","Проверить работу концевых датчиков осей."],checklist:[{id:"sf-w-1",text:"Автосмазка работает"},{id:"sf-w-2",text:"Газовые линии герметичны"},{id:"sf-w-3",text:"Концевики исправны"}]},
+      {system:"CypCut",model:"CypCutE / FSCUT",periodicity:"Еженедельно",title:"Резервная копия и проверка датчиков",instructions:["Сделать резервную копию таблиц реза.","Проверить концевые датчики и сервоприводы.","Очистить фильтры шкафа ЧПУ и вентиляторы.","Проверить заземление шкафа."],checklist:[{id:"cc-w-1",text:"Резервная копия сделана"},{id:"cc-w-2",text:"Датчики/сервоприводы проверены"},{id:"cc-w-3",text:"Фильтры шкафа очищены"},{id:"cc-w-4",text:"Заземление в норме"}]}
+    ];
+
+    const QUALITY_POINTS = [
+      { id:"q-1", text:"Включена компенсация ширины реза (kerf) в CypCut" },
+      { id:"q-2", text:"Проверена точность аппроксимации/компенсации (радиусы не «полигонит»)" },
+      { id:"q-3", text:"Настроены микросоединения под толщину (0.3–0.5 мм для 1–3 мм)" },
+      { id:"q-4", text:"Уменьшены задержки включения/выключения лазера (50–100 мс)" },
+      { id:"q-5", text:"Сделан тестовый рез малого контура (например, отверстие Ø3–5 мм)" }
+    ];
+
+    const LS_MODES="sarak_modes_v4",LS_MAINT="sarak_maint_v4",LS_QUALITY="sarak_quality_v1";
+    const loadJSON=(k,fb)=>{try{return JSON.parse(localStorage.getItem(k))??fb}catch{return fb}};
+    const saveJSON=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+    const nowStr=()=>{const d=new Date();return d.toLocaleDateString("ru-RU")+" "+d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})};
+    const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+    function normalizeMode(m){
+      const out={...m};
+      if(out.material==="MS")out.material="carbon";
+      if(out.material==="SS")out.material="stainless";
+      out.lens="F200";
+      if(!["air","O2","N2"].includes(out.gas))out.gas="air";
+      out.thickness=Number(out.thickness)||1;
+      if(!["normal","small"].includes(out.cutType))out.cutType="normal";
+      return out;
+    }
+
+    let modes=loadJSON(LS_MODES,[]).map(normalizeMode);
+    if(!modes.length){
+      modes=generateBaseModes();
+      saveJSON(LS_MODES,modes);
+    }
+    let maintState=loadJSON(LS_MAINT,{checks:{},comments:{},history:[]});
+    let qualityState=loadJSON(LS_QUALITY,{});
+
+    function autoResetMaint(){
+      const today=new Date().toLocaleDateString("ru-RU");
+      let changed=false;
+      maintenanceDB.forEach(item=>{
+        if(!["Ежедневно","Еженедельно"].includes(item.periodicity))return;
+        const itemKey=`${item.system}|${item.model}|${item.title}`;
+        const checks=maintState.checks[itemKey];
+        if(!checks)return;
+        const dates=Object.values(checks).map(v=>(v.date||"").split(" ")[0]);
+        if(item.periodicity==="Ежедневно"&&dates.some(d=>d!==today)){
+          maintState.history.push({itemKey,action:"auto-reset-daily",date:nowStr()});
+          delete maintState.checks[itemKey];changed=true;
         }
-        if (item.periodicity === "Еженедельно") {
-          const now = new Date(); const oneWeek = 7*24*60*60*1000;
-          const old = dates.some(d => {
-            const parts = d.split(".").map(Number);
-            const dt = new Date(parts[2], parts[1]-1, parts[0]);
-            return (now - dt) > oneWeek;
+        if(item.periodicity==="Еженедельно"){
+          const now=new Date(),oneWeek=7*24*60*60*1000;
+          const old=dates.some(d=>{
+            const p=d.split(".").map(Number);
+            const dt=new Date(p[2],p[1]-1,p[0]);
+            return (now-dt)>oneWeek;
           });
-          if (old) {
-            maintState.history.push({ itemKey, action:"auto-reset-weekly", date:nowStr() });
-            delete maintState.checks[itemKey]; changed = true;
+          if(old){
+            maintState.history.push({itemKey,action:"auto-reset-weekly",date:nowStr()});
+            delete maintState.checks[itemKey];changed=true;
           }
         }
       });
-      if (changed) saveJSON(LS_MAINT, maintState);
+      if(changed)saveJSON(LS_MAINT,maintState);
     }
     autoResetMaint();
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(btn=>{
+      btn.addEventListener("click",()=>{
+        document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        document.getElementById("tab-"+btn.dataset.tab).classList.add("active");
       });
     });
 
-    const fMaterial = document.getElementById("fMaterial");
-    const fGas = document.getElementById("fGas");
-    const fThickness = document.getElementById("fThickness");
-    let editingModeId = null;
+    const fMaterial=document.getElementById("fMaterial");
+    const fGas=document.getElementById("fGas");
+    const fCutType=document.getElementById("fCutType");
+    const fThickness=document.getElementById("fThickness");
+    let editingModeId=null;
+    let activeModeMat="all";
+    let activeModeGas="all";
+    let activeModeType="all";
 
-    function updateGasOptions() {
-      const mat = fMaterial.value;
-      const allowed = GAS_BY_MATERIAL[mat] || ["air"];
-      [...fGas.options].forEach(opt => {
-        opt.hidden = !allowed.includes(opt.value);
-        opt.disabled = !allowed.includes(opt.value);
+    document.querySelectorAll("#modeMatChips .chip").forEach(chip=>{
+      chip.addEventListener("click",()=>{
+        document.querySelectorAll("#modeMatChips .chip").forEach(c=>c.classList.remove("active"));
+        chip.classList.add("active");activeModeMat=chip.dataset.mat;renderModes();
       });
-      if (!allowed.includes(fGas.value)) fGas.value = "air";
-      updateThicknessOptions();
-      applyGasPresets();
-    }
+    });
+    document.querySelectorAll("#modeGasChips .chip").forEach(chip=>{
+      chip.addEventListener("click",()=>{
+        document.querySelectorAll("#modeGasChips .chip").forEach(c=>c.classList.remove("active"));
+        chip.classList.add("active");activeModeGas=chip.dataset.gas;renderModes();
+      });
+    });
+    document.querySelectorAll("#modeTypeChips .chip").forEach(chip=>{
+      chip.addEventListener("click",()=>{
+        document.querySelectorAll("#modeTypeChips .chip").forEach(c=>c.classList.remove("active"));
+        chip.classList.add("active");activeModeType=chip.dataset.type;renderModes();
+      });
+    });
 
-    function updateThicknessOptions() {
-      const list = THICKNESS[fGas.value] || THICKNESS.air;
-      const current = Number(fThickness.value);
-      fThickness.innerHTML = "";
-      list.forEach(t => {
-        const opt = document.createElement("option");
-        opt.value = t; opt.textContent = t + " мм";
+    function updateGasOptions(){
+      const allowed=GAS_BY_MATERIAL[fMaterial.value]||["air"];
+      [...fGas.options].forEach(opt=>{
+        opt.hidden=!allowed.includes(opt.value);
+        opt.disabled=!allowed.includes(opt.value);
+      });
+      if(!allowed.includes(fGas.value))fGas.value="air";
+      updateThicknessOptions();applyPresets();
+    }
+    function updateThicknessOptions(){
+      const list=THICKNESS[fGas.value]||THICKNESS.air;
+      const current=Number(fThickness.value);
+      fThickness.innerHTML="";
+      list.forEach(t=>{
+        const opt=document.createElement("option");
+        opt.value=t;opt.textContent=t+" мм";
         fThickness.appendChild(opt);
       });
-      if (list.includes(current)) fThickness.value = current;
+      if(list.includes(current))fThickness.value=current;
     }
-
-    function applyGasPresets() {
-      const setPh = (id, text) => document.getElementById(id).placeholder = text;
-      if (fGas.value === "O2") {
-        setPh("fDutyCycle", "0.8–0.9% (O2)");
-        setPh("fFocusOffset", "0…±2.5 мм");
-      } else if (fGas.value === "N2") {
-        setPh("fDutyCycle", "12–16% (N2)");
-        setPh("fFocusOffset", "0…±2.5 мм");
-      } else {
-        setPh("fDutyCycle", "12–16% (воздух)");
-        setPh("fFocusOffset", "0…±2.5 мм");
+    function applyPresets(){
+      const small = fCutType.value==="small";
+      const setPh=(id,text)=>document.getElementById(id).placeholder=text;
+      if(small){
+        setPh("fSpeedMin","подбирается под качество (ниже)");
+        setPh("fSpeedMax","подбирается под качество (ниже)");
+        setPh("fPeakPower","снижена на 20–25% (качество)");
+        setPh("fActualPower","снижена (качество)");
+        setPh("fFocusOffset","-0.5…0 мм (узкий рез)");
+        setPh("fLaserOnDelay","50–100 мс");
+        setPh("fLaserOffDelay","50–100 мс");
+        setPh("fDutyCycle", fGas.value==="O2" ? "0.8% (O2)" : "12–15% (воздух/N2)");
+      }else{
+        setPh("fSpeedMin","например, 1200");
+        setPh("fSpeedMax","например, 1800");
+        setPh("fPeakPower","до 6000 Вт");
+        setPh("fActualPower","~5000 Вт");
+        setPh("fFocusOffset","0…±2.5 мм");
+        setPh("fLaserOnDelay","0–500 мс");
+        setPh("fLaserOffDelay","0–500 мс");
+        setPh("fDutyCycle", fGas.value==="O2" ? "0.8–0.9% (O2)" : "12–16% (воздух/N2)");
       }
     }
+    fMaterial.addEventListener("change",updateGasOptions);
+    fGas.addEventListener("change",()=>{updateThicknessOptions();applyPresets()});
+    fCutType.addEventListener("change",applyPresets);
 
-    fMaterial.addEventListener("change", updateGasOptions);
-    fGas.addEventListener("change", () => { updateThicknessOptions(); applyGasPresets(); });
-
-    function resetForm() {
-      editingModeId = null;
-      document.getElementById("formTitle").textContent = "Добавить режим";
-      document.getElementById("saveModeBtn").textContent = "Сохранить режим";
+    function resetForm(){
+      editingModeId=null;
+      document.getElementById("formTitle").textContent="Добавить режим";
+      document.getElementById("saveModeBtn").textContent="Сохранить режим";
       document.getElementById("cancelEditBtn").classList.add("hidden");
-      fMaterial.value = "carbon";
-      updateGasOptions();
-      fGas.value = "air";
-      updateThicknessOptions();
-      ["fSpeedMin","fSpeedMax","fPressure","fNozzle","fHeight","fPeakPower","fActualPower","fDutyCycle","fFrequency","fBeamWidth","fFocusOffset","fLaserOnDelay","fLaserOffDelay","fNote"].forEach(id => document.getElementById(id).value = "");
-      document.getElementById("fLens").value = "F200";
-      applyGasPresets();
+      fMaterial.value="carbon";updateGasOptions();fGas.value="air";updateThicknessOptions();
+      fCutType.value="normal";
+      ["fSpeedMin","fSpeedMax","fPressure","fNozzle","fHeight","fPeakPower","fActualPower","fDutyCycle","fFrequency","fBeamWidth","fFocusOffset","fLaserOnDelay","fLaserOffDelay","fNote"].forEach(id=>document.getElementById(id).value="");
+      document.getElementById("fLens").value="F200";applyPresets();
     }
-
-    function fillForm(m) {
-      editingModeId = m.id;
-      document.getElementById("formTitle").textContent = "Редактировать режим";
-      document.getElementById("saveModeBtn").textContent = "Обновить режим";
+    function fillForm(m){
+      editingModeId=m.id;
+      document.getElementById("formTitle").textContent="Редактировать режим";
+      document.getElementById("saveModeBtn").textContent="Обновить режим";
       document.getElementById("cancelEditBtn").classList.remove("hidden");
-      fMaterial.value = m.material || "carbon";
-      updateGasOptions();
-      fGas.value = m.gas || "air";
-      updateThicknessOptions();
-      fThickness.value = m.thickness ?? THICKNESS[fGas.value][0];
-      const map = { fSpeedMin:"speedMin", fSpeedMax:"speedMax", fPressure:"pressure", fNozzle:"nozzle", fHeight:"height", fPeakPower:"peakPower", fActualPower:"actualPower", fDutyCycle:"dutyCycle", fFrequency:"frequency", fBeamWidth:"beamWidth", fFocusOffset:"focusOffset", fLaserOnDelay:"laserOnDelay", fLaserOffDelay:"laserOffDelay", fNote:"note" };
-      Object.entries(map).forEach(([id,key]) => document.getElementById(id).value = m[key] ?? "");
-      document.getElementById("fLens").value = "F200";
+      fMaterial.value=m.material||"carbon";updateGasOptions();
+      fGas.value=m.gas||"air";updateThicknessOptions();
+      fCutType.value=m.cutType||"normal";
+      fThickness.value=m.thickness??THICKNESS[fGas.value][0];
+      const map={fSpeedMin:"speedMin",fSpeedMax:"speedMax",fPressure:"pressure",fNozzle:"nozzle",fHeight:"height",fPeakPower:"peakPower",fActualPower:"actualPower",fDutyCycle:"dutyCycle",fFrequency:"frequency",fBeamWidth:"beamWidth",fFocusOffset:"focusOffset",fLaserOnDelay:"laserOnDelay",fLaserOffDelay:"laserOffDelay",fNote:"note"};
+      Object.entries(map).forEach(([id,key])=>document.getElementById(id).value=m[key]??"");
+      document.getElementById("fLens").value="F200";
+      applyPresets();
     }
+    document.getElementById("cancelEditBtn").addEventListener("click",resetForm);
 
-    document.getElementById("cancelEditBtn").addEventListener("click", resetForm);
-
-    document.getElementById("saveModeBtn").addEventListener("click", () => {
-      const mode = {
-        id: editingModeId || Date.now().toString(),
-        material: fMaterial.value,
-        gas: fGas.value,
-        thickness: Number(fThickness.value),
-        lens: "F200",
-        speedMin: document.getElementById("fSpeedMin").value,
-        speedMax: document.getElementById("fSpeedMax").value,
-        pressure: document.getElementById("fPressure").value,
-        nozzle: document.getElementById("fNozzle").value,
-        height: document.getElementById("fHeight").value,
-        peakPower: document.getElementById("fPeakPower").value,
-        actualPower: document.getElementById("fActualPower").value,
-        dutyCycle: document.getElementById("fDutyCycle").value,
-        frequency: document.getElementById("fFrequency").value,
-        beamWidth: document.getElementById("fBeamWidth").value,
-        focusOffset: document.getElementById("fFocusOffset").value,
-        laserOnDelay: document.getElementById("fLaserOnDelay").value,
-        laserOffDelay: document.getElementById("fLaserOffDelay").value,
-        note: document.getElementById("fNote").value,
-        createdAt: editingModeId ? (modes.find(x => x.id === editingModeId)?.createdAt || Date.now()) : Date.now()
+    document.getElementById("saveModeBtn").addEventListener("click",()=>{
+      const mode={
+        id:editingModeId||Date.now().toString(),
+        material:fMaterial.value,gas:fGas.value,thickness:Number(fThickness.value),lens:"F200",
+        cutType:fCutType.value,
+        speedMin:document.getElementById("fSpeedMin").value,
+        speedMax:document.getElementById("fSpeedMax").value,
+        pressure:document.getElementById("fPressure").value,
+        nozzle:document.getElementById("fNozzle").value,
+        height:document.getElementById("fHeight").value,
+        peakPower:document.getElementById("fPeakPower").value,
+        actualPower:document.getElementById("fActualPower").value,
+        dutyCycle:document.getElementById("fDutyCycle").value,
+        frequency:document.getElementById("fFrequency").value,
+        beamWidth:document.getElementById("fBeamWidth").value,
+        focusOffset:document.getElementById("fFocusOffset").value,
+        laserOnDelay:document.getElementById("fLaserOnDelay").value,
+        laserOffDelay:document.getElementById("fLaserOffDelay").value,
+        note:document.getElementById("fNote").value,
+        createdAt:editingModeId?(modes.find(x=>x.id===editingModeId)?.createdAt||Date.now()):Date.now()
       };
-      if (editingModeId) modes = modes.map(m => m.id === editingModeId ? mode : m);
+      if(editingModeId)modes=modes.map(m=>m.id===editingModeId?mode:m);
       else modes.unshift(mode);
-      saveJSON(LS_MODES, modes);
-      resetForm();
-      renderModes();
+      saveJSON(LS_MODES,modes);resetForm();renderModes();
     });
 
-    function renderModes() {
-      const q = (document.getElementById("modeSearch").value || "").toLowerCase().trim();
-      const list = document.getElementById("modesList");
-      const filtered = modes.filter(m => {
-        const hay = [MATERIAL_LABELS[m.material], m.material, GAS_LABELS[m.gas], m.gas, m.thickness, m.note].join(" ").toLowerCase();
-        return !q || hay.includes(q);
+    document.getElementById("loadBaseBtn").addEventListener("click",()=>{
+      if(!confirm("Добавить базовые режимы (включая малые детали)? Существующие записи не изменятся."))return;
+      const existing=new Set(modes.map(m=>`${m.material}|${m.gas}|${m.thickness}|${m.cutType||"normal"}`));
+      const base=generateBaseModes().filter(m=>!existing.has(`${m.material}|${m.gas}|${m.thickness}|${m.cutType}`));
+      if(!base.length){alert("Все базовые комбинации уже есть.");return}
+      modes=modes.concat(base);
+      saveJSON(LS_MODES,modes);renderModes();
+    });
+
+    function renderQualityChecklist(){
+      const box=document.getElementById("qualityChecklist");
+      box.innerHTML=QUALITY_POINTS.map(p=>`
+        <label class="q-item">
+          <input type="checkbox" data-q-id="${p.id}" ${qualityState[p.id]?"checked":""} />
+          <span>${escapeHtml(p.text)}</span>
+        </label>`).join("");
+      box.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
+        cb.addEventListener("change",()=>{
+          qualityState[cb.dataset.qId]=cb.checked;
+          saveJSON(LS_QUALITY,qualityState);
+        });
       });
-      if (!filtered.length) {
-        list.innerHTML = `<div class="card"><div class="cause">Режимов пока нет. Добавьте первый режим.</div></div>`;
-        return;
-      }
-      list.innerHTML = filtered.map(m => {
-        const params = [
-          ["Скорость", m.speedMin || m.speedMax ? `${m.speedMin || "?"}–${m.speedMax || "?"} мм/мин` : null],
-          ["Давление", m.pressure || null],
-          ["Сопло", m.nozzle || null],
-          ["Высота", m.height ? m.height + " мм" : null],
-          ["Пиковая", m.peakPower ? m.peakPower + " Вт" : null],
-          ["Фактическая", m.actualPower ? m.actualPower + " Вт" : null],
-          ["Скважность", m.dutyCycle ? m.dutyCycle + "%" : null],
-          ["Частота", m.frequency ? m.frequency + " Гц" : null],
-          ["Ширина луча", m.beamWidth ? m.beamWidth + " мм" : null],
-          ["focusOffset", m.focusOffset !== "" && m.focusOffset != null ? m.focusOffset + " мм" : null],
-          ["Задержка вкл", m.laserOnDelay ? m.laserOnDelay + " мс" : null],
-          ["Задержка выкл", m.laserOffDelay ? m.laserOffDelay + " мс" : null]
-        ].filter(([,v]) => v);
-        return `
-          <div class="card">
-            <div class="card-head">
-              <div class="badges">
-                <span class="badge badge-system">${MATERIAL_LABELS[m.material] || m.material}</span>
-                <span class="badge badge-period">${GAS_LABELS[m.gas] || m.gas}</span>
-                <span class="badge badge-info">${m.thickness} мм</span>
-                <span class="badge badge-warn">${m.lens || "F200"}</span>
-              </div>
-              <div class="row">
-                <button class="btn btn-secondary" onclick="editMode('${m.id}')">✎</button>
-                <button class="btn btn-danger" onclick="deleteMode('${m.id}')">✕</button>
-              </div>
+    }
+    renderQualityChecklist();
+
+    function renderModes(){
+      const q=(document.getElementById("modeSearch").value||"").toLowerCase().trim();
+      const list=document.getElementById("modesList");
+      const filtered=modes.filter(m=>{
+        if(activeModeMat!=="all"&&m.material!==activeModeMat)return false;
+        if(activeModeGas!=="all"&&m.gas!==activeModeGas)return false;
+        if(activeModeType!=="all"&&(m.cutType||"normal")!==activeModeType)return false;
+        const hay=[MATERIAL_LABELS[m.material],m.material,GAS_LABELS[m.gas],m.gas,m.thickness,m.note,m.cutType].join(" ").toLowerCase();
+        return !q||hay.includes(q);
+      });
+      if(!filtered.length){list.innerHTML=`<div class="card"><div class="cause">Ничего не найдено. Попробуйте сбросить фильтры или загрузить базовые режимы.</div></div>`;return}
+      list.innerHTML=filtered.map(m=>{
+        const params=[
+          ["Скорость",m.speedMin||m.speedMax?`${m.speedMin||"?"}–${m.speedMax||"?"} мм/мин`:null],
+          ["Давление",m.pressure||null],
+          ["Сопло",m.nozzle||null],
+          ["Высота",m.height?m.height+" мм":null],
+          ["Пиковая",m.peakPower?m.peakPower+" Вт":null],
+          ["Фактическая",m.actualPower?m.actualPower+" Вт":null],
+          ["Скважность",m.dutyCycle?m.dutyCycle+"%":null],
+          ["Частота",m.frequency?m.frequency+" Гц":null],
+          ["Ширина луча",m.beamWidth?m.beamWidth+" мм":null],
+          ["focusOffset",m.focusOffset!==""&&m.focusOffset!=null?m.focusOffset+" мм":null],
+          ["Задержка вкл",m.laserOnDelay?m.laserOnDelay+" мс":null],
+          ["Задержка выкл",m.laserOffDelay?m.laserOffDelay+" мс":null]
+        ].filter(([,v])=>v);
+        return `<div class="card">
+          <div class="card-head">
+            <div class="badges">
+              <span class="badge badge-system">${MATERIAL_LABELS[m.material]||m.material}</span>
+              <span class="badge badge-period">${GAS_LABELS[m.gas]||m.gas}</span>
+              <span class="badge badge-info">${m.thickness} мм</span>
+              <span class="badge badge-warn">${m.lens||"F200"}</span>
+              ${m.cutType==="small"?`<span class="badge badge-small">малая деталь</span>`:""}
+              ${m.isBase?`<span class="badge badge-info">базовый</span>`:""}
             </div>
-            ${m.note ? `<div class="cause">${escapeHtml(m.note)}</div>` : ""}
-            <div class="mode-params">
-              ${params.map(([k,v]) => `<div><span style="color:#6b7280">${k}:</span> ${escapeHtml(String(v))}</div>`).join("")}
+            <div class="row">
+              <button class="btn btn-secondary" onclick="editMode('${m.id}')">✎</button>
+              <button class="btn btn-danger" onclick="deleteMode('${m.id}')">✕</button>
             </div>
-          </div>`;
+          </div>
+          ${m.note?`<div class="cause">${escapeHtml(m.note)}</div>`:""}
+          <div class="mode-params">${params.map(([k,v])=>`<div><span style="color:#6b7280">${k}:</span> ${escapeHtml(String(v))}</div>`).join("")}</div>
+        </div>`;
       }).join("");
     }
+    window.editMode=id=>{const m=modes.find(x=>x.id===id);if(m){fillForm(m);window.scrollTo({top:0,behavior:"smooth"})}};
+    window.deleteMode=id=>{if(!confirm("Удалить режим?"))return;modes=modes.filter(x=>x.id!==id);saveJSON(LS_MODES,modes);renderModes()};
+    document.getElementById("modeSearch").addEventListener("input",renderModes);
 
-    window.editMode = id => { const m = modes.find(x => x.id === id); if (m) { fillForm(m); window.scrollTo({top:0,behavior:"smooth"}); } };
-    window.deleteMode = id => { if (!confirm("Удалить режим?")) return; modes = modes.filter(x => x.id !== id); saveJSON(LS_MODES, modes); renderModes(); };
-    document.getElementById("modeSearch").addEventListener("input", renderModes);
-
-    let activeErrSys = "all";
-    document.querySelectorAll("#errorChips .chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#errorChips .chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        activeErrSys = chip.dataset.sys;
-        renderErrors();
+    let activeErrSys="all";
+    document.querySelectorAll("#errorChips .chip").forEach(chip=>{
+      chip.addEventListener("click",()=>{
+        document.querySelectorAll("#errorChips .chip").forEach(c=>c.classList.remove("active"));
+        chip.classList.add("active");activeErrSys=chip.dataset.sys;renderErrors();
       });
     });
-
-    function severityBadge(s) {
-      if (s === "критично") return `<span class="badge badge-crit">критично</span>`;
-      if (s === "предупреждение") return `<span class="badge badge-warn">предупреждение</span>`;
+    function severityBadge(s){
+      if(s==="критично")return `<span class="badge badge-crit">критично</span>`;
+      if(s==="предупреждение")return `<span class="badge badge-warn">предупреждение</span>`;
       return `<span class="badge badge-info">${escapeHtml(s)}</span>`;
     }
-
-    function renderErrors() {
-      const q = (document.getElementById("errorSearch").value || "").toLowerCase().trim();
-      const list = document.getElementById("errorsList");
-      const filtered = errorsDB.filter(e => {
-        if (activeErrSys !== "all" && e.system !== activeErrSys) return false;
-        if (q) {
-          const hay = [e.code, e.title, e.cause, ...(e.steps||[]), e.example].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+    function renderErrors(){
+      const q=(document.getElementById("errorSearch").value||"").toLowerCase().trim();
+      const list=document.getElementById("errorsList");
+      const filtered=errorsDB.filter(e=>{
+        if(activeErrSys!=="all"&&e.system!==activeErrSys)return false;
+        if(q){const hay=[e.code,e.title,e.cause,...(e.steps||[]),e.example].join(" ").toLowerCase();if(!hay.includes(q))return false}
         return true;
       });
-      list.innerHTML = filtered.map(e => `
-        <div class="card">
-          <div class="card-head">
-            <div class="badges"><span class="badge badge-system">${escapeHtml(e.system)}</span>${severityBadge(e.severity)}</div>
-            <div class="code">${escapeHtml(e.code)}</div>
-          </div>
-          <h3>${escapeHtml(e.title)}</h3>
-          <div class="cause"><strong>Причина:</strong> ${escapeHtml(e.cause)}</div>
-          <div class="steps-box"><strong>Что делать:</strong><ol>${(e.steps||[]).map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol></div>
-          ${e.example ? `<div class="example-box"><strong>Пример решения:</strong> ${escapeHtml(e.example)}</div>` : ""}
-        </div>`).join("") || `<div class="card"><div class="cause">Ничего не найдено.</div></div>`;
+      list.innerHTML=filtered.map(e=>`<div class="card">
+        <div class="card-head">
+          <div class="badges"><span class="badge badge-system">${escapeHtml(e.system)}</span>${severityBadge(e.severity)}</div>
+          <div class="code">${escapeHtml(e.code)}</div>
+        </div>
+        <h3>${escapeHtml(e.title)}</h3>
+        <div class="cause"><strong>Причина:</strong> ${escapeHtml(e.cause)}</div>
+        <div class="steps-box"><strong>Что делать:</strong><ol>${(e.steps||[]).map(s=>`<li>${escapeHtml(s)}</li>`).join("")}</ol></div>
+        ${e.example?`<div class="example-box"><strong>Пример решения:</strong> ${escapeHtml(e.example)}</div>`:""}
+      </div>`).join("")||`<div class="card"><div class="cause">Ничего не найдено.</div></div>`;
     }
-    document.getElementById("errorSearch").addEventListener("input", renderErrors);
+    document.getElementById("errorSearch").addEventListener("input",renderErrors);
 
-    let activeMaintSys = "all";
-    document.querySelectorAll("#maintChips .chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll("#maintChips .chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        activeMaintSys = chip.dataset.sys;
-        renderMaint();
+    let activeMaintSys="all";
+    document.querySelectorAll("#maintChips .chip").forEach(chip=>{
+      chip.addEventListener("click",()=>{
+        document.querySelectorAll("#maintChips .chip").forEach(c=>c.classList.remove("active"));
+        chip.classList.add("active");activeMaintSys=chip.dataset.sys;renderMaint();
       });
     });
 
-    function renderMaint() {
-      const q = (document.getElementById("maintSearch").value || "").toLowerCase().trim();
-      const list = document.getElementById("maintList");
-      const filtered = maintenanceDB.filter(item => {
-        if (activeMaintSys !== "all" && item.system !== activeMaintSys) return false;
-        if (q) {
-          const hay = [item.system, item.model, item.title, item.periodicity, ...(item.instructions||[]), ...(item.checklist||[]).map(c => c.text)].join(" ").toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+    function renderMaint(){
+      const q=(document.getElementById("maintSearch").value||"").toLowerCase().trim();
+      const list=document.getElementById("maintList");
+      const filtered=maintenanceDB.filter(item=>{
+        if(activeMaintSys!=="all"&&item.system!==activeMaintSys)return false;
+        if(q){const hay=[item.system,item.model,item.title,item.periodicity,...(item.instructions||[]),...(item.checklist||[]).map(c=>c.text)].join(" ").toLowerCase();if(!hay.includes(q))return false}
         return true;
       });
-
-      list.innerHTML = filtered.map(item => {
-        const itemKey = `${item.system}|${item.model}|${item.title}`;
-        const checks = maintState.checks[itemKey] || {};
-        const comments = maintState.comments[itemKey] || [];
-        return `
-          <div class="card">
-            <div class="card-head">
-              <div class="badges">
-                <span class="badge badge-system">${escapeHtml(item.system)}</span>
-                <span class="badge badge-period">${escapeHtml(item.periodicity)}${item.intervalHours ? ` (${item.intervalHours} ч)` : ""}</span>
-              </div>
-              <div class="code">${escapeHtml(item.model)}</div>
+      list.innerHTML=filtered.map(item=>{
+        const itemKey=`${item.system}|${item.model}|${item.title}`;
+        const checks=maintState.checks[itemKey]||{};
+        const comments=maintState.comments[itemKey]||[];
+        return `<div class="card" data-item-key="${escapeHtml(itemKey)}">
+          <div class="card-head">
+            <div class="badges">
+              <span class="badge badge-system">${escapeHtml(item.system)}</span>
+              <span class="badge badge-period">${escapeHtml(item.periodicity)}${item.intervalHours?` (${item.intervalHours} ч)`:""}</span>
             </div>
-            <h3>${escapeHtml(item.title)}</h3>
-            <div class="cause"><strong>Инструкция:</strong><ol style="margin:6px 0 0 18px;padding:0;">${item.instructions.map(ins => `<li>${escapeHtml(ins)}</li>`).join("")}</ol></div>
-
-            <div style="margin-top:10px;">
-              <strong style="font-size:13px;color:#86efac;">Чек-лист:</strong>
-              ${item.checklist.map(point => {
-                const checkKey = `${itemKey}|${point.id}`;
-                const checked = !!checks[checkKey];
-                const pointComments = maintState.comments[checkKey] || [];
-                return `
-                  <div class="checklist-item">
-                    <input type="checkbox" data-check-key="${escapeHtml(checkKey)}" ${checked ? "checked" : ""} />
-                    <div style="flex:1;">
-                      <div>${escapeHtml(point.text)} ${checked ? `<span class="date">(${escapeHtml(checks[checkKey]?.date || "")})</span>` : ""}</div>
-                      <div class="row" style="margin-top:4px;">
-                        <input type="text" placeholder="Комментарий к пункту..." data-point-input="${escapeHtml(checkKey)}" style="font-size:12px;padding:6px 8px;" />
-                        <button class="btn btn-secondary" style="padding:6px 10px;font-size:12px;" onclick="addPointComment('${escapeHtml(checkKey)}')">+</button>
-                      </div>
-                      ${pointComments.map(c => `<div class="comment-item"><div>${escapeHtml(c.text)}</div><div class="date">${escapeHtml(c.date)}</div></div>`).join("")}
-                    </div>
-                  </div>`;
-              }).join("")}
+            <div class="code">${escapeHtml(item.model)}</div>
+          </div>
+          <h3>${escapeHtml(item.title)}</h3>
+          <div class="cause"><strong>Инструкция:</strong><ol style="margin:6px 0 0 18px;padding:0;">${item.instructions.map(ins=>`<li>${escapeHtml(ins)}</li>`).join("")}</ol></div>
+          <div style="margin-top:10px;">
+            <strong style="font-size:13px;color:#86efac;">Чек-лист:</strong>
+            ${item.checklist.map(point=>{
+              const checked=!!checks[point.id];
+              const pointComments=maintState.comments[itemKey+"||"+point.id]||[];
+              return `<div class="checklist-item" data-item-key="${escapeHtml(itemKey)}" data-point-id="${escapeHtml(point.id)}">
+                <input type="checkbox" data-item-key="${escapeHtml(itemKey)}" data-point-id="${escapeHtml(point.id)}" ${checked?"checked":""} />
+                <div style="flex:1;">
+                  <div>${escapeHtml(point.text)} ${checked?`<span class="date">(${escapeHtml(checks[point.id]?.date||"")})</span>`:""}</div>
+                  <div class="row" style="margin-top:4px;">
+                    <input type="text" placeholder="Комментарий к пункту..." data-point-input style="font-size:12px;padding:6px 8px;" />
+                    <button class="btn btn-secondary" style="padding:6px 10px;font-size:12px;" onclick="addPointComment(this)">+</button>
+                  </div>
+                  ${pointComments.map(c=>`<div class="comment-item"><div>${escapeHtml(c.text)}</div><div class="date">${escapeHtml(c.date)}</div></div>`).join("")}
+                </div>
+              </div>`;
+            }).join("")}
+          </div>
+          <div style="margin-top:12px;">
+            <strong style="font-size:13px;">Комментарий к карточке:</strong>
+            <div class="row" style="margin-top:6px;">
+              <input type="text" placeholder="Добавить комментарий..." data-card-input />
+              <button class="btn btn-secondary" onclick="addCardComment(this)">Добавить</button>
             </div>
-
-            <div style="margin-top:12px;">
-              <strong style="font-size:13px;">Комментарий к карточке:</strong>
-              <div class="row" style="margin-top:6px;">
-                <input type="text" placeholder="Добавить комментарий..." data-card-input="${escapeHtml(itemKey)}" />
-                <button class="btn btn-secondary" onclick="addCardComment('${escapeHtml(itemKey)}')">Добавить</button>
-              </div>
-              <div class="comment-list">
-                ${comments.map(c => `<div class="comment-item"><div>${escapeHtml(c.text)}</div><div class="date">${escapeHtml(c.date)}</div></div>`).join("")}
-              </div>
+            <div class="comment-list">
+              ${comments.map(c=>`<div class="comment-item"><div>${escapeHtml(c.text)}</div><div class="date">${escapeHtml(c.date)}</div></div>`).join("")}
             </div>
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-secondary" onclick="resetMaintChecklist(this)">Сбросить чек-лист</button>
+          </div>
+        </div>`;
+      }).join("")||`<div class="card"><div class="cause">Ничего не найдено.</div></div>`;
 
-            <div class="row" style="margin-top:10px;">
-              <button class="btn btn-secondary" onclick="resetMaintChecklist('${escapeHtml(itemKey)}')">Сбросить чек-лист</button>
-            </div>
-          </div>`;
-      }).join("") || `<div class="card"><div class="cause">Ничего не найдено.</div></div>`;
-
-      list.querySelectorAll('input[type="checkbox"][data-check-key]').forEach(cb => {
-        cb.addEventListener("change", () => {
-          const checkKey = cb.dataset.checkKey;
-          const [itemKey, pointId] = checkKey.split("|").slice(0, -1).join("|") ? [checkKey.substring(0, checkKey.lastIndexOf("|")), checkKey.substring(checkKey.lastIndexOf("|") + 1)] : [checkKey, ""];
-          if (!maintState.checks[itemKey]) maintState.checks[itemKey] = {};
-          if (cb.checked) {
-            maintState.checks[itemKey][checkKey] = { date: nowStr() };
-            maintState.history.push({ itemKey, pointId, action:"checked", date:nowStr() });
-          } else {
-            delete maintState.checks[itemKey][checkKey];
-          }
-          saveJSON(LS_MAINT, maintState);
-          renderMaint();
+      list.querySelectorAll('input[type="checkbox"][data-item-key]').forEach(cb=>{
+        cb.addEventListener("change",()=>{
+          const itemKey=cb.dataset.itemKey,pointId=cb.dataset.pointId;
+          if(!maintState.checks[itemKey])maintState.checks[itemKey]={};
+          if(cb.checked){
+            maintState.checks[itemKey][pointId]={date:nowStr()};
+            maintState.history.push({itemKey,pointId,action:"checked",date:nowStr()});
+          }else delete maintState.checks[itemKey][pointId];
+          saveJSON(LS_MAINT,maintState);renderMaint();
         });
       });
     }
 
-    window.addCardComment = itemKey => {
-      const input = document.querySelector(`input[data-card-input="${CSS.escape(itemKey)}"]`);
-      if (!input || !input.value.trim()) return;
-      if (!maintState.comments[itemKey]) maintState.comments[itemKey] = [];
-      maintState.comments[itemKey].push({ text: input.value.trim(), date: nowStr() });
-      saveJSON(LS_MAINT, maintState);
-      renderMaint();
+    window.addCardComment=btn=>{
+      const card=btn.closest(".card");
+      const itemKey=card.dataset.itemKey;
+      const input=card.querySelector("input[data-card-input]");
+      if(!input||!input.value.trim())return;
+      if(!maintState.comments[itemKey])maintState.comments[itemKey]=[];
+      maintState.comments[itemKey].push({text:input.value.trim(),date:nowStr()});
+      saveJSON(LS_MAINT,maintState);renderMaint();
     };
-
-    window.addPointComment = checkKey => {
-      const input = document.querySelector(`input[data-point-input="${CSS.escape(checkKey)}"]`);
-      if (!input || !input.value.trim()) return;
-      const itemKey = checkKey.substring(0, checkKey.lastIndexOf("|"));
-      const pointId = checkKey.substring(checkKey.lastIndexOf("|") + 1);
-      if (!maintState.comments[checkKey]) maintState.comments[checkKey] = [];
-      maintState.comments[checkKey].push({ text: input.value.trim(), date: nowStr() });
-      saveJSON(LS_MAINT, maintState);
-      renderMaint();
+    window.addPointComment=btn=>{
+      const rowDiv=btn.closest(".checklist-item");
+      const itemKey=rowDiv.dataset.itemKey,pointId=rowDiv.dataset.pointId;
+      const input=rowDiv.querySelector("input[data-point-input]");
+      if(!input||!input.value.trim())return;
+      const key=itemKey+"||"+pointId;
+      if(!maintState.comments[key])maintState.comments[key]=[];
+      maintState.comments[key].push({text:input.value.trim(),date:nowStr()});
+      saveJSON(LS_MAINT,maintState);renderMaint();
     };
-
-    window.resetMaintChecklist = itemKey => {
-      if (!confirm("Сбросить чек-лист?")) return;
-      if (maintState.checks[itemKey]) {
-        maintState.history.push({ itemKey, action:"reset", date:nowStr() });
+    window.resetMaintChecklist=btn=>{
+      const card=btn.closest(".card");
+      const itemKey=card.dataset.itemKey;
+      if(!confirm("Сбросить чек-лист?"))return;
+      if(maintState.checks[itemKey]){
+        maintState.history.push({itemKey,action:"reset",date:nowStr()});
         delete maintState.checks[itemKey];
       }
-      saveJSON(LS_MAINT, maintState);
-      renderMaint();
+      saveJSON(LS_MAINT,maintState);renderMaint();
     };
 
-    document.getElementById("maintSearch").addEventListener("input", renderMaint);
+    document.getElementById("maintSearch").addEventListener("input",renderMaint);
 
-    updateGasOptions();
-    resetForm();
-    renderModes();
-    renderErrors();
-    renderMaint();
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
+    updateGasOptions();resetForm();renderModes();renderErrors();renderMaint();
+    if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
   </script>
 </body>
 </html>
