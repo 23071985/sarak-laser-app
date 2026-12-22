@@ -1,0 +1,11 @@
+{
+  "name": "Сарак",
+  "short_name": "Сарак",
+  "description": "Режимы, ошибки и ТО для SENFENG SF3015H (Raycus 6 кВт)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1115",
+  "theme_color": "#0f1115",
+  "icons": []
+}
