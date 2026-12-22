@@ -1,4 +1,4 @@
-const CACHE_NAME = "sarak-cache-v3";
+const CACHE_NAME = "sarak-cache-v6";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest.json"];
 
 self.addEventListener("install", event => {
